@@ -1,0 +1,6 @@
+C:\Users\soporte\Desktop\PROYECTOS\prog3\TP_P3M3N3_2026\obj\Debug\net10.0\TP_P3M3N3_2026.csproj.AssemblyReference.cache
+C:\Users\soporte\Desktop\PROYECTOS\prog3\TP_P3M3N3_2026\obj\Debug\net10.0\TP_P3M3N3_2026.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\soporte\Desktop\PROYECTOS\prog3\TP_P3M3N3_2026\obj\Debug\net10.0\TP_P3M3N3_2026.AssemblyInfoInputs.cache
+C:\Users\soporte\Desktop\PROYECTOS\prog3\TP_P3M3N3_2026\obj\Debug\net10.0\TP_P3M3N3_2026.AssemblyInfo.cs
+C:\Users\soporte\Desktop\PROYECTOS\prog3\TP_P3M3N3_2026\obj\Debug\net10.0\TP_P3M3N3_2026.csproj.CoreCompileInputs.cache
+C:\Users\soporte\Desktop\PROYECTOS\prog3\TP_P3M3N3_2026\obj\Debug\net10.0\TP_P3M3N3_2026.sourcelink.json
