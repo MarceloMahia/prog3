@@ -10,7 +10,7 @@ using MySqlCommand = MySql.Data.MySqlClient.MySqlCommand;
 using MySqlDataReader = MySql.Data.MySqlClient.MySqlDataReader;
 using MySqlTransaction = MySql.Data.MySqlClient.MySqlTransaction;
 using System.Security.Cryptography;
-
+using BCrypt.Net;
 
 namespace Progra3card.Administrativo
 {
@@ -216,6 +216,8 @@ namespace Progra3card.Administrativo
             Console.WriteLine("Ingresar pago minimo: ");
             decimal pago_minimo = Convert.ToDecimal(Console.ReadLine());
 
+            InsertarLiquidacion(num_cuenta,periodo,fecha_vencimiento,total_a_pagar,pago_minimo);
+
             Console.WriteLine("\nPresione una tecla para volver al menú...");
             Console.ReadKey();
         }
@@ -326,6 +328,8 @@ namespace Progra3card.Administrativo
                 try
                 {
                     //INSERT 1 usuarios
+                    string passwordHash = BCrypt.Net.BCrypt.HashPassword(password);
+
                     string sqlUsuario = @"INSERT INTO usuarios
                                         (documento,tipo_doc,nombre,apellido,fecha_nacimiento,email,usuario,password)
                                         VALUES(@doc,@tipoDoc,@nombre,@apellido,@fechaNac,@email,@usuario,@password)";
@@ -339,7 +343,7 @@ namespace Progra3card.Administrativo
                         cmd.Parameters.AddWithValue("@fechaNac",fecha_nacimiento);
                         cmd.Parameters.AddWithValue("@email",email);
                         cmd.Parameters.AddWithValue("@usuario",usuario);
-                        cmd.Parameters.AddWithValue("@password",password);
+                        cmd.Parameters.AddWithValue("@password",passwordHash);
                         cmd.ExecuteNonQuery();
                     }
                     //INSERT 2 tarjeta
@@ -373,6 +377,42 @@ namespace Progra3card.Administrativo
             
         }*/
         
+        static void InsertarLiquidacion(int num_cuenta,string periodo,string fecha_vencimiento,
+                                        decimal total_a_pagar,decimal pago_minimo)
+        {
+            using(MySqlConnection conn = ConexionBD.ObtenerConexion())
+            {
+                conn.Open();
+                MySqlTransaction transaccion = conn.BeginTransaction();
+                try
+                {
+                    string sqlUsuario = @"INSERT INTO liquidaciones
+                                        (num_cuenta,periodo,fecha_vencimiento,total_a_pagar,pago_minimo)
+                                        VALUES(@numCuenta,@periodo,@fechaVenc,@totalAPagar,@pagoMinimo)";
+
+                    using (MySqlCommand cmd = new MySqlCommand(sqlUsuario,conn,transaccion))
+                    {
+                        cmd.Parameters.AddWithValue("@numCuenta",num_cuenta);
+                        cmd.Parameters.AddWithValue("@periodo",periodo);
+                        cmd.Parameters.AddWithValue("@fechaVenc",fecha_vencimiento);
+                        cmd.Parameters.AddWithValue("@totalAPagar",total_a_pagar);
+                        cmd.Parameters.AddWithValue("@pagoMinimo",pago_minimo);
+                        cmd.ExecuteNonQuery();
+                    }
+                    
+                    transaccion.Commit();
+
+                    Console.WriteLine("\n Liquidacion emitida correctamente");
+                    Console.WriteLine("Numero de cuenta : "+num_cuenta);
+
+                }catch(Exception ex)
+                {
+                    transaccion.Rollback();
+                    Console.WriteLine("Error : "+ex.Message);
+                }
+            }
+        }
+
         static string GenerarNumeroTarjeta()
         {
             Random random = new Random();

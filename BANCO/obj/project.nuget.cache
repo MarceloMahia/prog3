@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "ZrftD3bO0gI=",
+  "dgSpecHash": "YoIVsPwUprM=",
   "success": true,
   "projectFilePath": "C:\\Users\\soporte\\Desktop\\PROYECTOS\\prog3\\banco\\PROG3.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\soporte\\.nuget\\packages\\bcrypt.net-next\\4.2.0\\bcrypt.net-next.4.2.0.nupkg.sha512",
     "C:\\Users\\soporte\\.nuget\\packages\\bouncycastle.cryptography\\2.6.2\\bouncycastle.cryptography.2.6.2.nupkg.sha512",
     "C:\\Users\\soporte\\.nuget\\packages\\google.protobuf\\3.32.0\\google.protobuf.3.32.0.nupkg.sha512",
     "C:\\Users\\soporte\\.nuget\\packages\\k4os.compression.lz4\\1.3.8\\k4os.compression.lz4.1.3.8.nupkg.sha512",

@@ -70,3 +70,5 @@ C:\Users\soporte\Desktop\PROYECTOS\prog3\banco\obj\Debug\net10.0\refint\PROG3.dl
 C:\Users\soporte\Desktop\PROYECTOS\prog3\banco\obj\Debug\net10.0\PROG3.pdb
 C:\Users\soporte\Desktop\PROYECTOS\prog3\banco\obj\Debug\net10.0\PROG3.genruntimeconfig.cache
 C:\Users\soporte\Desktop\PROYECTOS\prog3\banco\obj\Debug\net10.0\ref\PROG3.dll
+C:\Users\soporte\Desktop\PROYECTOS\prog3\banco\obj\Debug\net10.0\PROG3.sourcelink.json
+C:\Users\soporte\Desktop\PROYECTOS\prog3\banco\bin\Debug\net10.0\BCrypt-Net-Next.dll
