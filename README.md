@@ -1,5 +1,5 @@
 ﻿# 💳 Mis Tarjetas — Sistema de Consulta de Liquidaciones
-### UTN FRH · Tecnicatura Universitaria en Programación · Programación III 2026
+### Realizado por : Marcelo Mahia
  
 ---
  
